@@ -337,9 +337,9 @@
             height: 100%;
             border-radius: 3px;
             width: 0;
-            transition: width 1s ease 0.2s;
+            transition: width 1s ease 0.3s;
         }
-        .vis.active .bar-fill { width: var(--w); }
+        .vis.active .bar-fill { width: var(--w, 0%); }
 
         /* token routing diagram */
         .routing-diagram {
@@ -629,18 +629,18 @@
                         </div>
                         <div class="bar-row">
                             <div class="bar-label"><span>Credential mismatch</span><span>~28%</span></div>
-                            <div class="bar-track"><div class="bar-fill" style="--w: 28%; background: var(--accent-warm);"></div></div>
+                            <div class="bar-track"><div class="bar-fill" style="--w: 28%; background: var(--accent-2);"></div></div>
                         </div>
                         <div class="bar-row">
                             <div class="bar-label"><span>Issuer soft declines</span><span>~22%</span></div>
-                            <div class="bar-track"><div class="bar-fill" style="--w: 22%; background: var(--ink-faint);"></div></div>
+                            <div class="bar-track"><div class="bar-fill" style="--w: 22%; background: var(--ink-muted);"></div></div>
                         </div>
                         <div class="bar-row">
                             <div class="bar-label"><span>Hard declines (legit)</span><span>~10%</span></div>
-                            <div class="bar-track"><div class="bar-fill" style="--w: 10%; background: var(--border);"></div></div>
+                            <div class="bar-track"><div class="bar-fill" style="--w: 10%; background: var(--ink-faint);"></div></div>
                         </div>
                     </div>
-                    <div class="vis-sub" style="margin-top: 20px;">Most declines are recoverable. The rest of this page is about that 90%.</div>
+                    <div class="vis-sub" style="margin-top: 20px;">~90% of declines have a recoverable cause. Data quality, credential issues, and soft declines are all addressable with the right systems.</div>
                 </div>
 
                 <!-- VIS 2: payload standardization -->
@@ -823,11 +823,17 @@
 </section>
 
 <footer>
-    <span>Hesham Ahmed</span> &nbsp;·&nbsp; hesham00783@gmail.com &nbsp;·&nbsp; linkedin.com/in/heshamahmed96
+    <span>Hesham Ahmed</span> &nbsp;·&nbsp; <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0b636e78636a663b3b3c33384b6c666a626725686466">[email&#160;protected]</a> &nbsp;·&nbsp; linkedin.com/in/heshamahmed96
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 document.addEventListener("DOMContentLoaded", () => {
+
+    // Set bar widths explicitly via JS for cross-browser reliability
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+        const w = bar.style.getPropertyValue('--w') || bar.style.cssText.match(/--w:\s*([^;]+)/)?.[1];
+        if (w) bar.style.setProperty('--w', w.trim());
+    });
 
     // ── Stat cards entrance
     const cards = document.querySelectorAll('.stat-card');
@@ -889,7 +895,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     steps.forEach(s => obs.observe(s));
 
-    // init first step
     if (steps.length > 0) {
         steps[0].classList.add("is-active");
         showVis(1);
